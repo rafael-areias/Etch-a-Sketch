@@ -5,6 +5,18 @@
     height: 480px;
 }
 .singleGrid {
+    flex: 0 0 calc(100%/(var(--per-side)));
+    aspect-ratio: 1;
     border: 1px solid black;
     box-sizing: border-box;
+    flex-direction: column;
+}
+
+.hovered {
+    background: grey;
+}
+
+.clear-button {
+    height: auto;
+    width: auto;
 }
