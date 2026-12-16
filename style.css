@@ -1,0 +1,10 @@
+.sketchGrid {
+    display: flex;
+    flex-wrap: wrap;
+    width: 480px;
+    height: 480px;
+}
+.singleGrid {
+    border: 1px solid black;
+    box-sizing: border-box;
+}
