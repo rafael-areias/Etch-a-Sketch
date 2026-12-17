@@ -10,9 +10,14 @@ clearButton.textContent = "Clear Sketch";
 const gridSizeText = document.createElement('h3');
 gridSizeText.textContent = `Size ${size} x ${size}`; 
 
+const randomColorBtn = document.createElement('button');
+randomColorBtn.textContent = "Random color";
+
+
 mainContainer.appendChild(clearButton);
 mainContainer.appendChild(btnSize);
 mainContainer.appendChild(gridSizeText);
+mainContainer.appendChild(randomColorBtn);
 
 const sketchArea = document.createElement('div');
 sketchArea.classList.add('sketchArea');
@@ -46,6 +51,8 @@ function getRandomColor() {
   }
   return color;
 }
+
+sketchGrid.style.setProperty('--random-color', getRandomColor());
 
 clearButton.addEventListener("click", () => {
     gridBuilder(sketchGrid, size);
