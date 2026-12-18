@@ -11,6 +11,7 @@ const gridSizeText = document.createElement('h3');
 gridSizeText.textContent = `Size ${size} x ${size}`; 
 
 const randomColorBtn = document.createElement('button');
+randomColorBtn.classList.add("random-button");
 randomColorBtn.textContent = "Random color";
 
 
@@ -49,10 +50,9 @@ function getRandomColor() {
     const b = Math.floor(Math.random() * 255);
 
     return `rgb(${r},${g},${b})`;
-
 }
 
-console.log(getRandomColor());
+
 
 sketchGrid.style.setProperty('--random-color', getRandomColor());
 
@@ -76,3 +76,23 @@ sketchGrid.addEventListener('mouseover', (event) => {
         {event.target.classList.add("hovered");}
     } 
 });
+
+
+let rainbow = false;
+let randomColor = getRandomColor();
+console.log(randomColor);
+randomColorBtn.addEventListener('click', () => {
+    rainbow = true;
+    if (rainbow === true) {
+        sketchGrid.addEventListener('mouseover', (event) => {
+            randomColor = getRandomColor();
+            if (event.target.classList.contains('singleGrid')) {
+                event.target.style.setProperty('--random-color', randomColor);
+                {event.target.classList.add("random-button")}
+            }
+        });
+    rainbow = false;
+    }
+    
+    console.log(rainbow);
+})

@@ -16,6 +16,10 @@
     background: grey;
 }
 
+.random-button {
+    background-color: var(--random-color);
+}
+
 .clear-button {
     height: auto;
     width: auto;
