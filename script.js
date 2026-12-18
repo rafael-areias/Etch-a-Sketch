@@ -10,6 +10,11 @@ clearButton.textContent = "Clear Sketch";
 const gridSizeText = document.createElement('h3');
 gridSizeText.textContent = `Size ${size} x ${size}`; 
 
+
+const greyMode = document.createElement('button');
+greyMode.classList.add("grey-button");
+greyMode.textContent = "Grey color";
+
 const randomColorBtn = document.createElement('button');
 randomColorBtn.classList.add("random-button");
 randomColorBtn.textContent = "Random color";
@@ -18,6 +23,7 @@ randomColorBtn.textContent = "Random color";
 mainContainer.appendChild(clearButton);
 mainContainer.appendChild(btnSize);
 mainContainer.appendChild(gridSizeText);
+mainContainer.appendChild(greyMode);
 mainContainer.appendChild(randomColorBtn);
 
 const sketchArea = document.createElement('div');
@@ -71,18 +77,29 @@ sketchGrid.style.setProperty('--per-side', size);
 gridBuilder(sketchGrid, size);
 console.log(sketchGrid.children.length);
 
-sketchGrid.addEventListener('mouseover', (event) => {
+let rainbow = false;
+let grey = true;
+let randomColor = getRandomColor();
+
+greyMode.addEventListener('click', () => {
+    rainbow = false;
+    grey = true;
+
+    if (grey === true) {
+    sketchGrid.addEventListener('mouseover', (event) => {
     if (event.target.classList.contains('singleGrid')) {
         {event.target.classList.add("hovered");}
     } 
-});
+    });
+    }
+    console.log(`rainbow: ${rainbow}`);
+    console.log(`grey ${grey}`);
+})
 
-
-let rainbow = false;
-let randomColor = getRandomColor();
 console.log(randomColor);
 randomColorBtn.addEventListener('click', () => {
     rainbow = true;
+    grey = false;
     if (rainbow === true) {
         sketchGrid.addEventListener('mouseover', (event) => {
             randomColor = getRandomColor();
@@ -91,8 +108,8 @@ randomColorBtn.addEventListener('click', () => {
                 {event.target.classList.add("random-button")}
             }
         });
-    rainbow = false;
     }
     
-    console.log(rainbow);
+    console.log(`rainbow: ${rainbow}`);
+    console.log(`grey ${grey}`);
 })
